@@ -1,0 +1,126 @@
+
+MERN ECOMMERCE APP — FLOW + POSTMAN API DOCUMENTATION
+
+1. FLOW EXPLANATION
+
+This project is a MERN stack ecommerce application with user and admin roles.
+
+A) USER FLOW:
+1) Register:
+   - Endpoint: POST /api/auth/register
+   - Sends name, role, password
+   - Stores hashed password in database
+   - Returns success message
+   - Redirects to login
+
+2) Login:
+   - Endpoint: POST /api/auth/login
+   - Sends name, password
+   - Validates credentials, returns JWT token
+   - Stores token in localStorage
+   - Redirects to homepage
+
+3) View Products:
+   - Endpoint: GET /api/products
+   - Displays all products
+   - Can add products to cart
+
+4) Cart:
+   - Endpoint: GET /api/cart (requires JWT)
+   - Shows products in the cart
+   - Can add or remove items from the cart
+
+B) ADMIN FLOW:
+1) Admin Dashboard:
+   - Endpoint: GET /api/products
+   - Lists all products
+   - Provides Add, Edit, Delete options
+
+2) Add Product:
+   - Endpoint: POST /api/products (requires admin JWT)
+   - Sends product details: name, description, price, image
+   - Adds product to database
+
+3) Edit Product:
+   - Endpoint: PUT /api/products/:id (requires admin JWT)
+   - Sends updated product details
+
+4) Delete Product:
+   - Endpoint: DELETE /api/products/:id (requires admin JWT)
+
+2. POSTMAN API DETAILS
+
+AUTH ROUTES:
+1) Register User:
+   - Method: POST
+   - URL: http://localhost:5000/api/auth/register
+   - Body (JSON):
+     {
+       "name": "John Doe",
+       "email": "john@example.com",
+       "password": "123456"
+     }
+
+2) Login User:
+   - Method: POST
+   - URL: http://localhost:5000/api/auth/login
+   - Body (JSON):
+     {
+       "email": "john@example.com",
+       "password": "123456"
+     }
+   - Returns: { token: "JWT_TOKEN", user: {...} }
+
+PRODUCT ROUTES:
+1) Get All Products:
+   - Method: GET
+   - URL: http://localhost:5000/api/products
+
+2) Add Product (Admin only):
+   - Method: POST
+   - URL: http://localhost:5000/api/products
+   - Headers: Authorization: Bearer JWT_TOKEN
+   - Body (JSON):
+     {
+       "name": "Product Name",
+       "description": "Product Description",
+       "price": 100,
+       "image": "image_url"
+     }
+
+3) Edit Product (Admin only):
+   - Method: PUT
+   - URL: http://localhost:5000/api/products/:id
+   - Headers: Authorization: Bearer JWT_TOKEN
+   - Body: (same as Add Product)
+
+4) Delete Product (Admin only):
+   - Method: DELETE
+   - URL: http://localhost:5000/api/products/:id
+   - Headers: Authorization: Bearer JWT_TOKEN
+
+CART ROUTES:
+1) Get User Cart:
+   - Method: GET
+   - URL: http://localhost:5000/api/cart
+   - Headers: Authorization: Bearer JWT_TOKEN
+
+2) Add to Cart:
+   - Method: POST
+   - URL: http://localhost:5000/api/cart/add
+   - Headers: Authorization: Bearer JWT_TOKEN
+   - Body (JSON):
+     {
+       "productId": "PRODUCT_ID",
+       "qty": 1
+     }
+
+3) Remove from Cart:
+   - Method: DELETE
+   - URL: http://localhost:5000/api/cart/remove/:productId
+   - Headers: Authorization: Bearer JWT_TOKEN
+
+NOTES:
+- All protected routes require the Authorization header with a valid JWT.
+- Replace JWT_TOKEN with the token returned from the login endpoint.
+- Replace PRODUCT_ID and :id with actual MongoDB ObjectId values from your database.
